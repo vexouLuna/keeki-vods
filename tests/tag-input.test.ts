@@ -223,6 +223,16 @@ describe('KTagInput', () => {
       expect(model(w)).toEqual(['one', '/a,b/', 'two'])
     })
 
+    it('splits pasted lines too when commas split (the default), each line also at its commas', async () => {
+      const w = make({ allowNew: true })
+      const paste = new Event('paste', { bubbles: true, cancelable: true })
+      Object.defineProperty(paste, 'clipboardData', { value: { getData: () => 'one, two\nthree\r\nfour' } })
+      w.get('input').element.dispatchEvent(paste)
+      await nextTick()
+      expect(paste.defaultPrevented).toBe(true)
+      expect(model(w)).toEqual(['one', 'two', 'three', 'four'])
+    })
+
     it('still splits on commas by default', async () => {
       const w = make({ allowNew: true })
       await w.get('input').setValue('a, b, c')
