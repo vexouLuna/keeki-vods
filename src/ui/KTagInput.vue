@@ -2,7 +2,8 @@
 // Chips plus a text input: picks values from `options` (a combobox), or takes free text with `allowNew`, so it also
 // works as a plain list-of-values input. `locked` chips come first, can't be removed and aren't in the model.
 // Typing filters the options (prefix matches, then substring); ↑/↓ move, Enter or Tab picks, Esc closes; comma or
-// Enter adds free text. Backspace in the empty input selects the last removable chip, a second press removes it.
+// Enter adds free text (`comma-splits` off: Enter only, so a value can hold a comma, and pasted lines add one value
+// each). Backspace in the empty input selects the last removable chip, a second press removes it.
 // The same props and behaviour as vex-ui's VxTagInput, which vods-core's admin uses as UiTagInput.
 import { computed, ref, useId, watch } from 'vue'
 import KPopover from './KPopover.vue'
@@ -15,6 +16,10 @@ const props = withDefaults(
     locked?: LockedTag[]
     /** Accept values that aren't in `options` (typed, then comma or Enter). */
     allowNew?: boolean
+    /** A comma ends a typed value, and a pasted "a, b" adds both (default). Off: only Enter adds, and a comma is part of the value. */
+    commaSplits?: boolean
+    /** Why a value already in the list is a problem, by value: its chip is marked (`is-bad`) and says why on hover. */
+    problems?: Record<string, string>
     /** Checks a new value; returns the reason it's refused, or null. */
     validate?: (v: string) => string | null
     /** At most this many removable values. */
@@ -24,7 +29,7 @@ const props = withDefaults(
     invalid?: boolean
     id?: string
   }>(),
-  { options: () => [], locked: () => [], allowNew: false, disabled: false, invalid: false },
+  { options: () => [], locked: () => [], allowNew: false, commaSplits: true, disabled: false, invalid: false },
 )
 const model = defineModel<string[]>({ default: () => [] })
 
@@ -110,7 +115,7 @@ function onInput() {
   marked.value = -1
   open.value = true
   // A pasted "a, b, c" adds each part; whatever follows the last comma stays as text.
-  if (props.allowNew && text.value.includes(',')) {
+  if (props.allowNew && props.commaSplits && text.value.includes(',')) {
     const parts = text.value.split(',')
     const tail = parts.pop() ?? ''
     const refused = add(...parts)
@@ -143,7 +148,7 @@ function onKey(e: KeyboardEvent) {
       }
       break
     case ',':
-      if (props.allowNew) {
+      if (props.allowNew && props.commaSplits) {
         e.preventDefault()
         if (add(text.value) < 0) text.value = ''
       }
@@ -162,6 +167,14 @@ function onKey(e: KeyboardEvent) {
       }
       break
   }
+}
+
+/** With commas kept in values, a pasted list is one value per line (a single-line input would join the lines). */
+function onPaste(e: ClipboardEvent) {
+  const pasted = e.clipboardData?.getData('text') ?? ''
+  if (!props.allowNew || props.commaSplits || !/[\r\n]/.test(pasted)) return
+  e.preventDefault()
+  add(...pasted.split(/\r\n|\r|\n/))
 }
 
 function focusBox(e: MouseEvent) {
@@ -188,9 +201,10 @@ defineExpose({ focus: () => input.value?.focus() })
               </component>
             </li>
             <li v-for="(v, i) in model" :key="v">
-              <span class="k-chip k-tag" :class="{ 'is-marked': marked === i }">
+              <span class="k-chip k-tag" :class="{ 'is-marked': marked === i, 'is-bad': !!problems?.[v] }" :title="problems?.[v]">
                 <span v-if="byValue.get(v)?.color" class="k-tag-dot" :style="{ background: byValue.get(v)?.color }"></span>
                 {{ labelOf(v) }}
+                <span v-if="problems?.[v]" class="k-sr-only">({{ problems[v] }})</span>
                 <button
                   type="button"
                   class="k-tag-x"
@@ -220,6 +234,7 @@ defineExpose({ focus: () => input.value?.focus() })
             :disabled="disabled"
             @input="onInput"
             @keydown="onKey"
+            @paste="onPaste"
             @blur="marked = -1"
           />
         </div>

@@ -258,6 +258,7 @@ textarea.k-input { height: auto; padding: 7px 10px; line-height: 1.45; resize: v
 .k-chip.is-warn { border-color: var(--k-warn); color: var(--k-warn); }
 .k-chip.is-caution { border-color: var(--k-caution); color: var(--k-caution); }
 .k-chip.is-bad { border-color: var(--k-bad); color: var(--k-bad); }
+.k-chip.is-bad { border-color: var(--k-bad); color: var(--k-bad); }
 button.k-chip { cursor: pointer; }
 button.k-chip:hover { border-color: var(--k-muted); }
 .k-chip.is-active { background: var(--k-accent); border-color: var(--k-accent); color: var(--k-accent-ink); }
