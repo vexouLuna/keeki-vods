@@ -39,7 +39,6 @@
 
   --k-radius: 2px;
   --k-radius-sm: 2px;
-  --k-frame-radius: 6px;
   --k-control: 34px;
   --k-control-sm: 28px;
 
@@ -48,7 +47,6 @@
   --k-text-sm: 13px;
   --k-text-md: 14px;
   --k-text-lg: 15px;
-  --k-text-xl: 20px;
   --k-space-1: 4px;
   --k-space-2: 6px;
   --k-space-3: 8px;
@@ -96,22 +94,10 @@ img { max-width: 100%; }
 }
 .vods-mono, .k-mono { font-family: var(--k-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
 .vods-muted, .k-muted { color: var(--k-muted); }
-.k-sr {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
-  clip-path: inset(50%); white-space: nowrap; border: 0;
-}
 
 /* ---- surfaces ---- */
 .vods-panel, .k-panel { background: var(--k-panel); border: 1px solid var(--k-line); }
-/* A section's heading: big, with a rule under it. */
-.k-section-head {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--k-space-5);
-  padding-bottom: 8px; border-bottom: 2px solid var(--k-ink);
-}
-.k-section-head h2 { margin: 0; font-family: var(--k-display); font-weight: 900; font-size: 28px; line-height: 1; text-transform: uppercase; letter-spacing: 0.03em; }
-@media (max-width: 560px) { .k-section-head h2 { font-size: 24px; } }
-/* A strip of film, and a row of its sprocket holes (as many as fit, evenly spaced) for its top or bottom edge. */
-.k-film { background: var(--k-film); }
+/* A row of film's sprocket holes (as many as fit, evenly spaced) for the top or bottom edge of a strip. */
 .k-sprockets {
   height: 22px; padding: 6px 8px; background: var(--k-film); background-clip: border-box;
 }
@@ -121,7 +107,7 @@ img { max-width: 100%; }
 }
 .k-sprockets.is-sm { height: 18px; padding: 5px 6px; }
 .k-sprockets.is-sm::before { mask-size: 12px 8px; }
-.vods-ring, .k-ring { outline: 1px solid rgb(255 255 255 / 0.06); outline-offset: -1px; }
+.vods-ring { outline: 1px solid rgb(255 255 255 / 0.06); outline-offset: -1px; }
 
 /* ---- controls ---- */
 .vods-btn, .k-btn {
@@ -133,16 +119,12 @@ img { max-width: 100%; }
 .vods-btn:hover:not(:disabled), .k-btn:hover:not(:disabled) { border-color: var(--k-muted); }
 .vods-btn:disabled, .k-btn:disabled { opacity: 0.45; cursor: default; }
 .k-btn[aria-pressed='true'], .k-btn.is-pressed { border-color: var(--k-accent); color: var(--k-accent); }
-/* The big uppercase ones: Watch (filled) and the outlined marquee buttons. */
-.k-btn.is-primary, .k-btn.is-marquee {
+/* The big uppercase one: Watch (filled). */
+.k-btn.is-primary {
   font-family: var(--k-display); font-weight: 900; font-size: var(--k-text-lg); letter-spacing: 0.06em; text-transform: uppercase;
 }
 .vods-btn.is-primary, .k-btn.is-primary { background: var(--k-accent); border-color: var(--k-accent); color: var(--k-accent-ink); }
 .vods-btn.is-primary:hover:not(:disabled), .k-btn.is-primary:hover:not(:disabled) { border-color: var(--k-accent); filter: brightness(1.08); }
-.k-btn.is-marquee { background: transparent; }
-.k-btn.is-marquee.is-accent { border-color: var(--k-accent); color: var(--k-accent); }
-.k-btn.is-filter { font-family: var(--k-display); font-weight: 900; font-size: var(--k-text-md); letter-spacing: 0.06em; text-transform: uppercase; }
-.k-btn.is-filter[aria-pressed='true'] { background: var(--k-accent); border-color: var(--k-accent); color: var(--k-accent-ink); }
 .k-btn.is-ghost { background: transparent; border-color: transparent; }
 .k-btn.is-ghost:hover:not(:disabled) { background: var(--k-surface); border-color: transparent; }
 .k-btn.is-danger { color: var(--k-bad); }
@@ -171,7 +153,6 @@ img { max-width: 100%; }
 }
 .vods-input::placeholder, .k-input::placeholder { color: var(--k-muted); }
 .k-input[type='search']::-webkit-search-cancel-button { display: none; }
-.k-input[type='date'] { color-scheme: dark; }
 
 .k-input-wrap.is-invalid, .k-input-wrap.is-invalid:focus-within { border-color: var(--k-bad); }
 textarea.k-input { height: auto; padding: 7px 10px; line-height: 1.45; resize: vertical; }
@@ -257,7 +238,6 @@ textarea.k-input { height: auto; padding: 7px 10px; line-height: 1.45; resize: v
 .k-chip.is-ok { border-color: var(--k-ok); color: var(--k-ok); font-weight: 700; }
 .k-chip.is-warn { border-color: var(--k-warn); color: var(--k-warn); }
 .k-chip.is-caution { border-color: var(--k-caution); color: var(--k-caution); }
-.k-chip.is-bad { border-color: var(--k-bad); color: var(--k-bad); }
 .k-chip.is-bad { border-color: var(--k-bad); color: var(--k-bad); }
 button.k-chip { cursor: pointer; }
 button.k-chip:hover { border-color: var(--k-muted); }
@@ -464,30 +444,6 @@ article.card:has(> .text) { gap: 0; background: var(--k-panel); border: 1px soli
 article.card > .text { padding: 10px 12px 12px; gap: 5px; }
 article.card > .text .title {
   font-family: var(--k-display); font-weight: 900; font-size: 17px; line-height: 1.1; text-transform: uppercase;
-}
-
-/* Most played: each poster in its case, its name on a title board. */
-.hand .card { background: var(--k-frame); border-color: var(--k-line); }
-.hand .card:hover, .hand .card:focus-visible {
-  border-color: var(--k-accent); box-shadow: 0 0 0 1px var(--k-accent), 0 0 22px color-mix(in srgb, var(--k-accent) 25%, transparent), 0 10px 24px rgb(0 0 0 / 0.55);
-}
-.hand .card > .name {
-  padding: 5px 6px 6px; background: var(--k-board); color: var(--k-board-ink);
-  font-family: var(--k-display); font-size: var(--k-text-sm); font-weight: 700; line-height: 1.1; text-transform: uppercase;
-}
-/* A game with no box art: the blank poster in its case, its name set on it (as KNoPoster), above the board. */
-.hand .card > .k-ph {
-  position: relative; height: 100%; padding-bottom: 30%;
-  background: radial-gradient(ellipse at center, var(--k-leader) 0%, var(--k-thumb) 85%);
-}
-.hand .card > .k-ph::before {
-  content: ''; position: absolute; inset: 7%; bottom: calc(30% + 4px); border: 1px solid var(--k-leader-line);
-  outline: 1px solid var(--k-leader-line); outline-offset: 3px; pointer-events: none;
-}
-.hand .card > .k-ph > span {
-  padding: 0 16%; font-family: var(--k-display); font-weight: 900; font-size: var(--k-text-lg); line-height: 0.95; letter-spacing: 0.04em;
-  text-transform: uppercase; text-wrap: balance; color: var(--k-board-ink);
-  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow-wrap: anywhere; text-overflow: clip;
 }
 
 /* Most played on the wall: each poster in a lit case under a downlight, a name plaque beneath, like the posters
