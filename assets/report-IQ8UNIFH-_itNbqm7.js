@@ -1,0 +1,1 @@
+const e=["spam","harassment","hate","sexual","violence","other"],a={spam:"Spam",harassment:"Harassment",hate:"Hate speech",sexual:"Sexual content",violence:"Violence or threats",other:"Something else"},s=500;export{a,e,s};
